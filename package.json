@@ -1,0 +1,8 @@
+{
+  "name": "scrap-price-converter",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}

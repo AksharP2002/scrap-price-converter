@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#f3eee6">
+    <meta name="description" content="Convert scrap metal prices from CAD per pound to CAD per kilogram.">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Scrap Price">
+    <title>Scrap Price Converter</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="masthead">
+          <img src="icons/icon-192.png" width="56" height="56" alt="">
+          <div>
+            <p class="eyebrow">Scrap metal</p>
+            <h1>Price converter</h1>
+          </div>
+        </div>
+        <p class="lede">Convert a per-pound scrap price into CAD per kilogram.</p>
+      </header>
+
+      <noscript>
+        <p class="noscript">This converter needs JavaScript. Enable it, then reload the page.</p>
+      </noscript>
+
+      <form id="converter" autocomplete="off">
+        <div class="field-group">
+          <div class="label-row">
+            <label for="price">Price per pound</label>
+          </div>
+          <div class="field" id="price-field">
+            <input
+              id="price"
+              inputmode="decimal"
+              enterkeyhint="next"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+              spellcheck="false"
+              placeholder="0.00"
+              aria-describedby="price-suffix"
+            >
+            <button type="button" class="clear" id="clear-price" hidden aria-label="Clear price">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path>
+              </svg>
+            </button>
+            <span class="suffix" id="price-suffix">CAD / lb</span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="label-row">
+            <label for="weight">Weight</label>
+            <span class="optional">Optional</span>
+          </div>
+          <div class="field" id="weight-field">
+            <input
+              id="weight"
+              inputmode="decimal"
+              enterkeyhint="done"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+              spellcheck="false"
+              placeholder="0"
+              aria-describedby="weight-suffix"
+            >
+            <button type="button" class="clear" id="clear-weight" hidden aria-label="Clear weight">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path>
+              </svg>
+            </button>
+            <span class="suffix" id="weight-suffix">lb</span>
+          </div>
+        </div>
+      </form>
+
+      <section class="readout" id="readout" aria-live="polite" aria-atomic="true" aria-label="Result">
+        <div id="rate-block" hidden>
+          <p class="kicker">Price</p>
+          <p class="figure" id="rate-value"></p>
+          <p class="unit" id="rate-unit">CAD per kg</p>
+        </div>
+        <div class="splits" id="extras" hidden>
+          <div>
+            <p class="kicker">Total</p>
+            <p class="figure figure-sm" id="total-value"></p>
+            <p class="unit">CAD</p>
+          </div>
+          <div>
+            <p class="kicker">Weight</p>
+            <p class="figure figure-sm" id="kg-value"></p>
+            <p class="unit" id="kg-unit">kg</p>
+          </div>
+        </div>
+        <p id="message" class="message">Enter a price per pound.</p>
+      </section>
+
+      <p class="formula">1 lb = 0.45359237 kg</p>
+      <p id="offline-ready" class="status" hidden>Available offline</p>
+      <p id="install-hint" class="status" hidden>To install on iPhone, tap Share, then Add to Home Screen.</p>
+      <button type="button" id="install" hidden>Install app</button>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
